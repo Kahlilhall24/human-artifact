@@ -30,4 +30,4 @@ There are no quiz questions or single correct answers. The point is to experienc
 
 **How can the increasing reliability of a technology change the way people interpret and question its conclusions?**
 
-The game explores the possibility that when people grow used to a system being right, they may stop looking closely at how it reaches its decisions. It does not argue that AI should never be used. Instead, it asks where human oversight and accountability should remain.
+The game explores the possibility that when people grow used to a system being right, they may stop looking closely at how it reaches its decisions. Repeated success can make a system feel more trustworthy than its explanations deserve. A confident score can hide missing context, imperfect records, or patterns learned from earlier human decisions. The artifact does not argue that AI should never be used. Instead, it asks where human questioning, oversight, and accountability should remain when automated conclusions affect people's lives.
