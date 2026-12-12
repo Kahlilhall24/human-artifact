@@ -78,3 +78,21 @@
 .log-entry.reviewable:hover,.log-entry.reviewable:focus-visible{background:#2a3b30;border-left-color:var(--acid);color:var(--acid);outline:2px solid var(--acid);outline-offset:2px}
 .log-entry.reviewable small{color:var(--acid)}
 .log-entry.locked{cursor:not-allowed;opacity:.55}
+
+/* Main idea and purpose of the Human Artifact */
+.idea-section{max-width:1320px;margin:0 auto;padding:90px 8vw 85px;border-top:1px solid #26342c;background:linear-gradient(180deg,#131e18 0%,#101815 100%)}
+.idea-kicker{display:flex;align-items:center;gap:10px;color:var(--acid);font:.62rem var(--mono);letter-spacing:.14em;margin-bottom:35px}
+.idea-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:start}
+.idea-intro .pre-title{margin:0 0 18px}
+.idea-intro h2{max-width:570px;font:600 clamp(2.1rem,4.4vw,4.2rem)/1.05 var(--display);letter-spacing:-.065em;margin:0}
+.idea-intro h2 em{font-style:normal;color:var(--acid)}
+.idea-copy p{margin:0 0 17px;color:#aebbb0;font-size:.88rem;line-height:1.9}
+.idea-copy strong{color:#edf1e9}
+.idea-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:48px}
+.idea-pillars article{padding:20px;border:1px solid var(--line);background:#17221e}
+.idea-pillars article>span{font:.56rem var(--mono);letter-spacing:.1em;color:var(--acid)}
+.idea-pillars h3{font:600 1.12rem var(--display);margin:15px 0 8px}
+.idea-pillars p{font-size:.76rem;line-height:1.8;color:#91a095;margin:0}
+.idea-bottom-line{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line);font:.59rem/1.8 var(--mono);letter-spacing:.08em;color:#c4d2c4}
+@media(max-width:800px){.idea-section{padding:65px 7vw}.idea-grid{grid-template-columns:1fr;gap:28px}.idea-pillars{grid-template-columns:1fr}}
+@media(max-width:520px){.idea-section{padding:52px 22px}.idea-pillars article{padding:16px}}
