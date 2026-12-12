@@ -67,6 +67,8 @@ let publicImpact=50;
 let evidenceFound=[];
 let decisionHistory=[];
 let selectedDecision=null;
+let viewingPast=false;
+let savedCurrentChapter=0;
 
 const $=id=>document.getElementById(id);
 const ui={
@@ -96,13 +98,22 @@ function updateLog(){
     const item=document.createElement("div");
     item.className="log-entry"+(index===chapterIndex?" active":index<chapterIndex?" done":"");
     const status=index<chapterIndex?"FILED":index===chapterIndex?"IN PROGRESS":"LOCKED";
-    item.innerHTML="<span>"+chapter.id+"</span><div><b>"+chapter.name+"</b><small>"+status+"</small></div>";
+    item.innerHTML="<span>"+chapter.id+"</span><div><b>"+chapter.name+"</b><small>"+(index<chapterIndex?"CLICK TO REVIEW":status)+"</small></div>";
+    if(index<chapterIndex){
+      item.classList.add("reviewable");
+      item.setAttribute("role","button");
+      item.setAttribute("tabindex","0");
+      item.setAttribute("aria-label","Review "+chapter.name);
+      item.addEventListener("click",()=>reviewChapter(index));
+      item.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();reviewChapter(index);}});
+    }
     ui.log.appendChild(item);
   });
 }
 
-function renderChapter(){
+function renderChapter(reviewMode=false){
   const chapter=chapters[chapterIndex];
+  const savedDecision=decisionHistory[chapterIndex]||null;
   ui.impactStatus.hidden=true;
   selectedDecision=null;
   updateStatus();
@@ -125,7 +136,7 @@ function renderChapter(){
     button.type="button";
     button.className="evidence-button"+(collected?" collected":"");
     button.innerHTML='<span class="evidence-icon">'+(collected?"✓":clue.icon)+'</span><span><b>'+clue.title+'</b><small>'+(collected?"CLUE ADDED TO YOUR FILE":clue.detail)+'</small></span>';
-    button.disabled=collected;
+    button.disabled=collected||reviewMode;
     button.addEventListener("click",()=>collectEvidence(clue,button));
     ui.evidence.appendChild(button);
   });
@@ -134,9 +145,43 @@ function renderChapter(){
     button.type="button";
     button.className="decision-button";
     button.innerHTML='<span class="decision-index">0'+(index+1)+'</span><span class="decision-copy"><strong>'+choice.title+'</strong><small>'+choice.detail+'</small></span><span class="decision-arrow">↗</span>';
-    button.addEventListener("click",()=>makeDecision(choice,button));
+    if(reviewMode){
+      button.disabled=true;
+      if(savedDecision&&savedDecision.choice===choice.title)button.classList.add("chosen");
+    }else{
+      button.addEventListener("click",()=>makeDecision(choice,button));
+    }
     ui.decisions.appendChild(button);
   });
+  if(reviewMode){
+    ui.outcome.hidden=false;
+    ui.outcome.className="outcome-note review-note";
+    ui.outcome.innerHTML="";
+    const note=document.createElement("div");
+    if(savedDecision){
+      const heading=document.createElement("strong");
+      heading.textContent="YOUR PAST DECISION";
+      const chosen=document.createElement("p");
+      chosen.textContent=savedDecision.choice;
+      const reply=document.createElement("span");
+      reply.textContent=savedDecision.reply;
+      note.append(heading,chosen,reply);
+    }else{
+      note.textContent="You had not made a decision in this scene.";
+    }
+    ui.outcome.appendChild(note);
+    if(savedDecision){
+      const scores=document.createElement("p");
+      scores.className="review-scores";
+      scores.textContent="TRUST "+savedDecision.trustBefore+" → "+savedDecision.trustAfter+"  •  PUBLIC IMPACT "+savedDecision.impactBefore+" → "+savedDecision.impactAfter;
+      ui.outcome.appendChild(scores);
+    }
+    ui.continue.hidden=false;
+    ui.continue.textContent="RETURN TO CURRENT SCENE ↗";
+  }else{
+    ui.outcome.hidden=true;
+    ui.continue.hidden=true;
+  }
 }
 
 function collectEvidence(clue,button){
@@ -161,7 +206,7 @@ function makeDecision(choice,selectedButton){
   const previousImpact=publicImpact;
   trust+=choice.trust;
   publicImpact+=choice.impact;
-  decisionHistory.push({chapter:chapters[chapterIndex].name,choice:choice.title});
+  decisionHistory[chapterIndex]={chapter:chapters[chapterIndex].name,choice:choice.title,reply:choice.reply,trustBefore:previousTrust,trustAfter:Math.max(0,Math.min(100,trust)),impactBefore:previousImpact,impactAfter:Math.max(0,Math.min(100,publicImpact))};
   ui.decisions.querySelectorAll("button").forEach(button=>{
     button.disabled=true;
     if(button===selectedButton)button.classList.add("chosen");
@@ -243,8 +288,17 @@ function finishGame(){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
+function reviewChapter(index){
+  if(index>=chapterIndex||viewingPast)return;
+  savedCurrentChapter=chapterIndex;
+  viewingPast=true;
+  chapterIndex=index;
+  renderChapter(true);
+  $("game").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
 function startGame(){
-  chapterIndex=0;trust=55;publicImpact=50;evidenceFound=[];decisionHistory=[];selectedDecision=null;
+  chapterIndex=0;trust=55;publicImpact=50;evidenceFound=[];decisionHistory=[];selectedDecision=null;viewingPast=false;savedCurrentChapter=0;
   ui.ending.hidden=true;ui.game.hidden=false;
   renderChapter();
   $("game").scrollIntoView({behavior:"smooth",block:"start"});
@@ -256,6 +310,13 @@ $("restart-game").addEventListener("click",()=>{
   if(window.confirm("Restart this case? Your current clues and decisions will be cleared."))startGame();
 });
 ui.continue.addEventListener("click",()=>{
+  if(viewingPast){
+    chapterIndex=savedCurrentChapter;
+    viewingPast=false;
+    renderChapter();
+    $("game").scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
   if(!selectedDecision)return;
   if(chapterIndex===chapters.length-1){finishGame();return;}
   chapterIndex++;
