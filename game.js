@@ -95,17 +95,15 @@ function updateStatus(){
 function updateLog(){
   ui.log.innerHTML="";
   chapters.forEach((chapter,index)=>{
-    const item=document.createElement("div");
-    item.className="log-entry"+(index===chapterIndex?" active":index<chapterIndex?" done":"");
-    const status=index<chapterIndex?"FILED":index===chapterIndex?"IN PROGRESS":"LOCKED";
-    item.innerHTML="<span>"+chapter.id+"</span><div><b>"+chapter.name+"</b><small>"+(index<chapterIndex?"CLICK TO REVIEW":status)+"</small></div>";
-    if(index<chapterIndex){
+    const item=document.createElement("button");
+    item.type="button";
+    item.className="log-entry"+(index===chapterIndex?" active":index<chapterIndex?" done":" locked");
+    const status=index<chapterIndex?"CLICK TO REVIEW":index===chapterIndex?"CURRENT SCENE":"LOCKED";
+    item.innerHTML="<span>"+chapter.id+"</span><div><b>"+chapter.name+"</b><small>"+status+"</small></div>";
+    item.disabled=index>chapterIndex;
+    if(index<=chapterIndex){
       item.classList.add("reviewable");
-      item.setAttribute("role","button");
-      item.setAttribute("tabindex","0");
-      item.setAttribute("aria-label","Review "+chapter.name);
       item.addEventListener("click",()=>reviewChapter(index));
-      item.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();reviewChapter(index);}});
     }
     ui.log.appendChild(item);
   });
@@ -289,7 +287,7 @@ function finishGame(){
 }
 
 function reviewChapter(index){
-  if(index>=chapterIndex||viewingPast)return;
+  if(index>chapterIndex||viewingPast)return;
   savedCurrentChapter=chapterIndex;
   viewingPast=true;
   chapterIndex=index;
