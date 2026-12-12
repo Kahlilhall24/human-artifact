@@ -3,50 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="An interactive experience about AI, trust, and human decision-making.">
-  <title>When AI Decides</title>
+  <meta name="theme-color" content="#101815">
+  <meta name="description" content="A playable story about artificial intelligence, trust, and human judgment.">
+  <title>When AI Decides — The ORACLE Files</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="#home">WHEN AI DECIDES</a>
-    <nav aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#reflection">Reflection</a></nav>
+  <header class="game-header">
+    <a class="brand" href="#top"><span class="brand-mark">W</span><span>WHEN AI DECIDES</span></a>
+    <div class="header-right"><span class="year-tag">MERIDIAN CITY // 2042</span><a href="#briefing">THE CASE FILE</a></div>
   </header>
-  <main id="home">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">A human artifact about trust and technology</p>
-        <h1>When does trusting technology become <em>not thinking for ourselves?</em></h1>
-        <p class="hero-intro">AI can make decisions feel easier. But when a tool becomes reliable enough to trust, do we start questioning it less?</p>
-        <p class="hero-detail">Five situations. Two possible paths. One bigger question about who stays responsible.</p>
-        <a class="button button-light" href="#experience">Explore the experience <span aria-hidden="true">↘</span></a>
+
+  <main id="top">
+    <section class="title-screen" id="briefing">
+      <div class="title-copy">
+        <p class="eyebrow"><span class="live-dot"></span> Interactive story // Case 07</p>
+        <p class="pre-title">A HUMAN ARTIFACT</p>
+        <h1>THE<br><em>ORACLE</em><br>FILES<span class="title-period">.</span></h1>
+        <p class="title-description">The city trusts its AI with almost everything. You’re here to find out if it deserves that trust.</p>
+        <button class="start-button" id="start-game">ENTER THE CASE <span>↗</span></button>
+        <p class="start-note">A choice-driven experience. Your decisions shape the ending.</p>
       </div>
-      <div class="hero-side" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core-mark">AI<span>?</span></div><p class="orbit-caption">Human judgment<br>still matters.</p></div>
+      <div class="title-art" aria-hidden="true">
+        <div class="city-sun"></div><div class="city-grid"></div>
+        <div class="city-building building-one"></div><div class="city-building building-two"></div><div class="city-building building-three"></div><div class="city-building building-four"></div>
+        <div class="scan-line"></div><div class="oracle-label">ORACLE SYSTEM <span>ONLINE</span></div>
+        <div class="art-coordinate">25°46' N<br>80°11' W</div>
+      </div>
+      <div class="title-bottom"><span>TRUST IS A DECISION.</span><span>SCROLL TO BEGIN ↓</span><span>FICTIONAL SCENARIO / 01</span></div>
     </section>
-    <section class="intro section-wrap" id="about">
-      <p class="eyebrow">The question behind the project</p>
-      <p class="intro-kicker">A tool can be helpful and still deserve a second look.</p>
-      <h2>Convenience can change the way we think.</h2>
-      <p>Artificial intelligence is becoming part of school, work, healthcare, and everyday life. The more useful it becomes, the easier it may be to accept its answers without checking them. This experience asks you to make a few decisions and notice when you rely on AI.</p>
+
+    <section class="game-shell" id="game" hidden>
+      <div class="game-topline"><span id="chapter-label">CASE 01 / THE ALERT</span><span id="chapter-count">01 — 04</span></div>
+      <div class="status-bar">
+        <div class="status-block"><span class="status-label">PUBLIC TRUST</span><div class="meter"><div id="trust-meter"></div></div><strong id="trust-value">55</strong></div>
+        <div class="status-block evidence-status"><span class="status-label">EVIDENCE FOUND</span><strong><span id="evidence-count">0</span><small> / 8</small></strong></div>
+        <div class="status-block"><span class="status-label">CASE STATUS</span><strong class="case-open" id="case-status">OPEN</strong></div>
+      </div>
+
+      <div class="story-layout">
+        <aside class="case-sidebar">
+          <div class="sidebar-heading">INVESTIGATION LOG</div>
+          <div class="log-list" id="log-list"><div class="log-entry active"><span>01</span><div><b>THE ALERT</b><small>Awaiting investigation</small></div></div><div class="log-entry"><span>02</span><div><b>THE PERSON</b><small>Locked</small></div></div><div class="log-entry"><span>03</span><div><b>THE PATTERN</b><small>Locked</small></div></div><div class="log-entry"><span>04</span><div><b>THE DECISION</b><small>Locked</small></div></div></div>
+          <div class="sidebar-note"><span class="live-dot"></span> ORACLE CONNECTION ACTIVE</div>
+        </aside>
+
+        <article class="story-card" aria-live="polite">
+          <div class="scene-art" id="scene-art"><div class="scene-glow"></div><span class="scene-tag">MERIDIAN // CENTRAL ARCHIVE</span><span class="scene-time" id="scene-time">02:14 AM</span><div class="scene-symbol">◈</div><div class="scene-caption" id="scene-caption">A signal in the system.</div></div>
+          <div class="story-content">
+            <div class="story-meta"><span id="scene-kicker">INCOMING ALERT</span><span id="scene-location">CENTRAL ARCHIVE</span></div>
+            <h2 id="scene-title">Something doesn't add up.</h2>
+            <p id="scene-text"></p>
+            <div class="evidence-area"><div class="evidence-heading"><span>SEARCH THE SCENE</span><small>Collect clues before you decide</small></div><div class="evidence-list" id="evidence-list"></div></div>
+            <div class="decision-area"><div class="decision-heading"><span>YOUR MOVE</span><small>There isn't always a clean answer.</small></div><div class="decision-list" id="decision-list"></div></div>
+            <div class="outcome-note" id="outcome-note" hidden></div>
+            <button class="continue-button" id="continue-button" hidden>CONTINUE INVESTIGATION <span>→</span></button>
+          </div>
+        </article>
+      </div>
+      <div class="game-footer"><span>THE ORACLE FILES</span><span>YOUR CHOICES ARE RECORDED</span><button id="restart-game" type="button">RESTART CASE ↺</button></div>
     </section>
-    <section class="experience section-wrap" id="experience">
-      <div class="section-heading"><div><p class="eyebrow">Interactive experience</p><h2>Make the call.</h2></div><p class="section-note">There are no perfect answers. Pay attention to why you choose what you choose.</p></div>
-      <div class="progress-area"><div class="progress-copy"><span id="progress-label">Scenario 1 of 5</span><span id="progress-percent">0% complete</span></div><div class="progress-track" role="progressbar" aria-label="Scenario completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
-      <article class="scenario-card" aria-live="polite">
-        <div class="scenario-top"><span class="scenario-number" id="scenario-number">01</span><span class="scenario-category" id="scenario-category">School</span></div>
-        <h3 id="scenario-title">The assignment</h3><p class="scenario-prompt" id="scenario-prompt">Loading scenario...</p>
-        <div class="choice-list" id="choice-list"></div><p class="choice-feedback" id="choice-feedback" aria-live="polite"></p>
-        <div class="scenario-actions"><button class="button button-dark" id="next-button" type="button" disabled>Next scenario <span aria-hidden="true">→</span></button><button class="text-button" id="restart-button" type="button">Start over</button></div>
-      </article>
-    </section>
-    <section class="reflection section-wrap" id="reflection">
-      <p class="eyebrow">After the experience</p><h2>What did your choices reveal?</h2>
-      <p>When you finish, you'll see a breakdown of your choices and a few questions to think about. The point is not to avoid AI. It is to stay involved in decisions that affect you and other people.</p>
-      <p class="closing-thought">The concern is not only that technology can make mistakes. It is that people may stop asking questions when technology seems reliable.</p>
-      <div id="results" class="results-panel" hidden></div>
+
+    <section class="ending-screen" id="ending" hidden>
+      <p class="eyebrow"><span class="live-dot"></span> CASE CLOSED</p>
+      <p class="pre-title">YOUR FINAL REPORT</p>
+      <h2 id="ending-title">THE HUMAN FACTOR.</h2>
+      <p class="ending-description" id="ending-description"></p>
+      <div class="ending-stats" id="ending-stats"></div>
+      <div class="ending-reflection"><span>BEFORE YOU LEAVE</span><p id="ending-question">At what point did you stop questioning the system?</p></div>
+      <button class="start-button" id="play-again">REOPEN THE CASE <span>↗</span></button>
     </section>
   </main>
-  <footer class="site-footer"><span>When AI Decides</span><span>A project about technology and human judgment</span></footer>
-  <script src="script.js"></script>
+
+  <footer class="site-footer"><span>WHEN AI DECIDES / THE ORACLE FILES</span><span>A fictional investigation into trust, technology, and human judgment.</span></footer>
+  <script src="game.js"></script>
 </body>
 </html>
