@@ -53,3 +53,11 @@
 .consequence-totals{margin-top:13px;padding-top:11px;border-top:1px solid #52664f;color:#b8c9b5;font:.57rem var(--mono);letter-spacing:.06em}
 @media(max-width:800px){.status-bar{grid-template-columns:1fr 1fr}.status-block:last-child{display:none}}
 @media(max-width:520px){.status-bar{grid-template-columns:1fr 1fr}.impact-status{grid-template-columns:1fr auto}.impact-status .meter{grid-column:1/-1;grid-row:2}.consequence-metrics{grid-template-columns:1fr}.consequence-metric{padding:9px 11px}}
+
+/* Explicit before-and-after score changes in the consequence panel */
+.consequence-metric{min-height:76px;align-items:center}
+.consequence-metric strong{font:700 clamp(1.15rem,2.2vw,1.55rem) var(--display);white-space:nowrap}
+.consequence-metric span{max-width:42%;line-height:1.5}
+.consequence-metric.gain{border-color:#548866;background:#14271d}
+.consequence-metric.loss{border-color:#9a554c;background:#2b1b19}
+.consequence-metric.neutral{border-color:#66736a;background:#202a24}
