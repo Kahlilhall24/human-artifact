@@ -19,3 +19,5 @@
 .hero-detail{color:#aeb7bb;font-size:.82rem;font-family:'DM Mono',monospace}
 .closing-thought{max-width:780px!important;margin:28px auto 0!important;padding:22px 25px;border-left:3px solid #7c9b3d;background:#eaece2;color:var(--ink)!important;text-align:left;font-weight:700}
 @media(max-width:480px){.site-header{display:block}.site-header nav{margin-top:10px;justify-content:flex-start}.scenario-actions{align-items:flex-start;flex-direction:column}.scenario-actions .button{width:100%}.results-panel{padding:22px}}
+
+.intro-kicker{margin:0 auto 14px!important;color:#7c9b3d!important;font:500 .76rem 'DM Mono',monospace;letter-spacing:.04em}
