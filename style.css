@@ -71,3 +71,10 @@
 .review-note p{font:600 1rem var(--display);margin:0 0 6px;color:#f0f4e9}
 .review-note span{color:#d1ddcf}
 .review-scores{margin:12px 0 0;padding-top:10px;border-top:1px solid #52664f;color:#c8f169;font:.58rem var(--mono);letter-spacing:.06em}
+
+/* Use real buttons for reliable investigation-log navigation */
+.log-entry{width:100%;font:inherit;background:transparent;border-top:0;border-right:0;border-bottom:0;text-align:left}
+.log-entry.reviewable{cursor:pointer;pointer-events:auto}
+.log-entry.reviewable:hover,.log-entry.reviewable:focus-visible{background:#2a3b30;border-left-color:var(--acid);color:var(--acid);outline:2px solid var(--acid);outline-offset:2px}
+.log-entry.reviewable small{color:var(--acid)}
+.log-entry.locked{cursor:not-allowed;opacity:.55}
