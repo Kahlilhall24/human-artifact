@@ -71,7 +71,7 @@ let selectedDecision=null;
 const $=id=>document.getElementById(id);
 const ui={
   game:$("game"),ending:$("ending"),trust:$("trust-meter"),trustValue:$("trust-value"),
-  evidenceCount:$("evidence-count"),impact:$("impact-meter"),impactValue:$("impact-value"),chapterLabel:$("chapter-label"),chapterCount:$("chapter-count"),
+  evidenceCount:$("evidence-count"),impact:$("impact-meter"),impactValue:$("impact-value"),impactStatus:$("impact-status"),chapterLabel:$("chapter-label"),chapterCount:$("chapter-count"),
   sceneArt:$("scene-art"),sceneTime:$("scene-time"),sceneCaption:$("scene-caption"),
   kicker:$("scene-kicker"),location:$("scene-location"),title:$("scene-title"),text:$("scene-text"),
   evidence:$("evidence-list"),decisions:$("decision-list"),outcome:$("outcome-note"),
@@ -103,6 +103,7 @@ function updateLog(){
 
 function renderChapter(){
   const chapter=chapters[chapterIndex];
+  ui.impactStatus.hidden=true;
   selectedDecision=null;
   updateStatus();
   updateLog();
@@ -155,6 +156,7 @@ function collectEvidence(clue,button){
 function makeDecision(choice,selectedButton){
   if(selectedDecision)return;
   selectedDecision=choice;
+  ui.impactStatus.hidden=false;
   const previousTrust=trust;
   const previousImpact=publicImpact;
   trust+=choice.trust;
