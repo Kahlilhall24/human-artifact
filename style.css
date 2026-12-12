@@ -30,3 +30,26 @@
 @media(max-width:520px){.recap-row{flex-direction:column;gap:3px}.recap-row strong{text-align:left}}
 
 .vera-label small{display:block;margin-top:5px;color:#a6b8a7;font:.48rem var(--mono);letter-spacing:.06em}
+
+/* Make decision trade-offs and their real effects impossible to miss */
+.status-bar{grid-template-columns:1.35fr 1fr 1.2fr .8fr}
+.impact-status{display:grid;grid-template-columns:auto minmax(35px,1fr) auto}
+.impact-meter div{background:#67d6b0}
+.decision-button{grid-template-columns:28px minmax(0,1fr) 20px}
+.decision-copy{display:block;min-width:0}
+.decision-preview{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.decision-preview span{display:inline-flex;padding:5px 8px;border:1px solid currentColor;border-radius:2px;font:500 .55rem var(--mono);letter-spacing:.04em}
+.gain{color:#8fe0ae!important}
+.loss{color:#ff9588!important}
+.neutral{color:#c5d1c3!important}
+.consequence-panel{border:1px solid #718b58;border-left:5px solid var(--acid);background:linear-gradient(110deg,#293b2b,#1b2922);padding:18px 20px;animation:reveal-in .3s ease both}
+.consequence-heading{font:700 .68rem var(--mono);letter-spacing:.14em;color:var(--acid);margin-bottom:8px}
+.consequence-choice{display:block;font:600 1.1rem var(--display);color:#f0f4e9;margin-bottom:14px}
+.consequence-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.consequence-metric{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:#111b16;border:1px solid #405343}
+.consequence-metric strong{font:700 1.5rem var(--display)}
+.consequence-metric span{font:.55rem var(--mono);letter-spacing:.06em;text-align:right}
+.consequence-explanation{margin:0;color:#e0e9dc;font-size:.8rem;line-height:1.75}
+.consequence-totals{margin-top:13px;padding-top:11px;border-top:1px solid #52664f;color:#b8c9b5;font:.57rem var(--mono);letter-spacing:.06em}
+@media(max-width:800px){.status-bar{grid-template-columns:1fr 1fr}.status-block:last-child{display:none}}
+@media(max-width:520px){.status-bar{grid-template-columns:1fr 1fr}.impact-status{grid-template-columns:1fr auto}.impact-status .meter{grid-column:1/-1;grid-row:2}.consequence-metrics{grid-template-columns:1fr}.consequence-metric{padding:9px 11px}}
