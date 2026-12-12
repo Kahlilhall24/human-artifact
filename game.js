@@ -3,7 +3,7 @@ const chapters = [
     id:"01", name:"THE ALERT", kicker:"INCOMING ALERT", location:"CENTRAL ARCHIVE", time:"02:14 AM",
     caption:"A signal in the system.", symbol:"◈",
     title:"Something doesn't add up.",
-    text:"Meridian City runs on V.E.R.A., an AI system that helps decide where public resources go. Tonight, V.E.R.A. has flagged 38 students as likely scholarship fraud cases. Their funding is frozen automatically. The system reports 99.2% confidence. Your supervisor says the number speaks for itself. You have one hour before the freeze becomes permanent.",
+    text:"Vadicant City runs on V.E.R.A., an AI system that helps decide where public resources go. Tonight, V.E.R.A. has flagged 38 students as likely scholarship fraud cases. Their funding is frozen automatically. The system reports 99.2% confidence. Your supervisor says the number speaks for itself. You have one hour before the freeze becomes permanent.",
     evidence:[
       {id:"audit",icon:"⌁",title:"The audit log",detail:"A batch of decisions was processed in 0.8 seconds.",reveal:"The log shows all 38 cases were processed in one batch. No individual review was recorded. Speed explains how the system acted, but not whether it acted correctly."},
       {id:"forecast",icon:"▤",title:"V.E.R.A.'s confidence report",detail:"The system cites a 99.2% confidence score.",reveal:"The report says 99.2% confidence, but does not explain how confidence was calculated or what kinds of mistakes are included."}
