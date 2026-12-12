@@ -1,35 +1,33 @@
-# When AI Decides
+# When AI Decides: The ORACLE Files
 
-An interactive human artifact about trust, technology, and decision-making.
+A choice-driven interactive story about artificial intelligence, trust, and human judgment.
 
-## About the project
+## The story
 
-AI tools are becoming part of school, work, healthcare, and everyday life. As these tools become more useful and reliable, people may begin accepting their recommendations without checking the reasoning behind them.
+The game takes place in Meridian City in 2042. The city relies on ORACLE, an AI system that helps make decisions about public resources. When ORACLE flags 38 students for possible scholarship fraud, an investigator is asked to review the system's decision before the consequences become permanent.
 
-This project explores one question:
+The player investigates four chapters, collects evidence, and makes decisions that shape the outcome.
 
-**How can increasing trust in technology change the way people interpret information, make decisions, and question conclusions?**
+## How to play
 
-## Explore the artifact
+1. Open the site and choose **Enter the Case**.
+2. Read each chapter's story and search the scene for evidence.
+3. Collect clues by opening the evidence cards.
+4. Choose how to respond. Decisions affect your trust in ORACLE and the public impact of the investigation.
+5. Finish the case to see one of several possible endings and review the decisions you made.
+6. Replay the case to explore a different path.
 
-Open `index.html` in a browser, or enable GitHub Pages in the repository settings to publish the site.
-
-The experience includes five decision scenarios:
-- School and AI-generated research
-- Workplace hiring recommendations
-- Health-related suggestions
-- Personal everyday choices
-- Decisions made by institutions and people in authority
-
-At the end, the page displays a simple breakdown of the choices made during the activity and prompts the user to reflect. The percentage is only a summary of choices in this activity; it is not a psychological assessment.
+There are no quiz questions or single correct answers. The point is to experience how trust, evidence, time pressure, and human judgment can shape decisions about technology.
 
 ## Project files
 
-- `index.html` — page structure and written content
-- `style.css` — layout, colors, and responsive styling
-- `script.js` — scenarios, choice tracking, and results
+- `index.html` — game screens and page structure
+- `style.css` — visual design, atmosphere, and responsive layout
+- `game.js` — story chapters, evidence, decisions, and endings
 - `infographic.html` — the earlier interactive technology timeline
 
-## Main idea
+## Project question
 
-The concern is not simply that AI can make mistakes. It is also that people may stop questioning its conclusions when it becomes convenient and reliable. The goal is to encourage human judgment and accountability, not to suggest that all uses of AI are harmful.
+**How can the increasing reliability of a technology change the way people interpret and question its conclusions?**
+
+The game explores the possibility that when people grow used to a system being right, they may stop looking closely at how it reaches its decisions. It does not argue that AI should never be used. Instead, it asks where human oversight and accountability should remain.
