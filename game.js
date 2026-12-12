@@ -1,0 +1,228 @@
+const chapters = [
+  {
+    id:"01", name:"THE ALERT", kicker:"INCOMING ALERT", location:"CENTRAL ARCHIVE", time:"02:14 AM",
+    caption:"A signal in the system.", symbol:"◈",
+    title:"Something doesn't add up.",
+    text:"Meridian City runs on ORACLE, an AI system that helps decide where public resources go. Tonight, ORACLE has flagged 38 students as likely scholarship fraud cases. Their funding is frozen automatically. The system reports 99.2% confidence. Your supervisor says the number speaks for itself. You have one hour before the freeze becomes permanent.",
+    evidence:[
+      {id:"audit",icon:"⌁",title:"The audit log",detail:"A batch of decisions was processed in 0.8 seconds.",reveal:"The log shows all 38 cases were processed in one batch. No individual review was recorded. Speed explains how the system acted, but not whether it acted correctly."},
+      {id:"forecast",icon:"▤",title:"ORACLE's confidence report",detail:"The system cites a 99.2% confidence score.",reveal:"The report says 99.2% confidence, but does not explain how confidence was calculated or what kinds of mistakes are included."}
+    ],
+    choices:[
+      {title:"Let the freeze stand",detail:"ORACLE has been accurate before. Keep the cases frozen while the review begins.",trust:14,impact:-8,reply:"You leave the automated freeze in place. The office moves quickly, but 38 students are left waiting on a decision no person has reviewed."},
+      {title:"Pause the batch",detail:"Stop the automatic freeze until someone can examine the flagged cases.",trust:-9,impact:7,reply:"You pause the batch. The system keeps running, but its recommendation no longer becomes an automatic consequence."},
+      {title:"Pull a small sample",detail:"Review a few files first and compare them with ORACLE's reasoning.",trust:2,impact:4,reply:"You ask for a sample review. It takes longer, but you start comparing the system's confidence with the evidence behind it."}
+    ]
+  },
+  {
+    id:"02", name:"THE PERSON", kicker:"A HUMAN STORY", location:"STUDENT SERVICES", time:"08:42 AM",
+    caption:"One file. One real person.", symbol:"◎",
+    title:"Meet Maya Reyes.",
+    text:"Maya is one of the students whose scholarship was frozen. She has kept her grades up and submitted every required document. She tells you she changed her last name last year. ORACLE may have matched her new application with an older record and treated the difference as suspicious. The system still insists its result is reliable.",
+    evidence:[
+      {id:"transcript",icon:"▧",title:"Maya's transcript",detail:"Her academic record shows consistent enrollment.",reveal:"Maya's grades and enrollment history are consistent. This does not prove every part of her application, but it gives you information the risk score did not show."},
+      {id:"merge",icon:"⌘",title:"The data merge note",detail:"Two records were joined after a name update.",reveal:"A note confirms that two student records were merged after Maya's name change. ORACLE treated the duplicate identity signal as a risk factor."}
+    ],
+    choices:[
+      {title:"Hear Maya out",detail:"Ask her to walk through the timeline and documents in her own words.",trust:-2,impact:10,reply:"Maya explains the name change and provides the original update confirmation. Her account gives the review team context that was missing from the model."},
+      {title:"Follow the data trail",detail:"Trace the records and compare the dates before making a judgment.",trust:1,impact:8,reply:"You trace the records. The duplicate flag came from an administrative merge, not from two separate applications."},
+      {title:"Accept ORACLE's assessment",detail:"The system has more data than one interview can provide.",trust:12,impact:-9,reply:"You rely on the system's assessment. Maya leaves without a clear explanation, and the office keeps treating the risk score as the final word."}
+    ]
+  },
+  {
+    id:"03", name:"THE PATTERN", kicker:"SYSTEM REVIEW", location:"MODEL OVERSIGHT LAB", time:"11:06 AM",
+    caption:"The pattern behind the prediction.", symbol:"⌬",
+    title:"The system learned from the past.",
+    text:"You gain access to ORACLE's model review room. The system was trained on years of previous scholarship decisions. An analyst quietly tells you that older records contain more manual flags from certain neighborhoods and schools. ORACLE may be repeating patterns that were never fair in the first place. Its accuracy report does not measure that.",
+    evidence:[
+      {id:"archive",icon:"▥",title:"Training archive",detail:"Historical decisions were used as model examples.",reveal:"The training archive contains past human decisions. If those decisions were inconsistent or biased, a model can learn the pattern instead of correcting it."},
+      {id:"memo",icon:"✉",title:"Internal analyst memo",detail:"A warning about uneven source data was raised.",reveal:"An internal memo raised concerns about uneven data quality months ago. The warning was marked low priority because overall accuracy remained high."}
+    ],
+    choices:[
+      {title:"Request an independent audit",detail:"Bring in reviewers who were not involved in building ORACLE.",trust:-4,impact:9,reply:"You request an outside audit. It could slow the rollout, but the review will examine how the system reaches its conclusions."},
+      {title:"Keep ORACLE, add oversight",detail:"Use its speed, but require a human to review high-impact decisions.",trust:3,impact:8,reply:"You propose human review for high-impact decisions. ORACLE remains useful, but its recommendations stop being automatic verdicts."},
+      {title:"Trust the accuracy report",detail:"The system has performed well overall. Avoid delaying the whole program.",trust:13,impact:-7,reply:"You accept the overall accuracy report. The system keeps operating, while the data-quality warning stays unresolved."}
+    ]
+  },
+  {
+    id:"04", name:"THE DECISION", kicker:"FINAL AUTHORIZATION", location:"CITY CONTROL ROOM", time:"06:30 PM",
+    caption:"The final call is yours.", symbol:"◉",
+    title:"Who gets the final say?",
+    text:"The mayor's office wants your recommendation before the evening briefing. ORACLE says the scholarship freeze should continue. Maya's case shows that its confidence can hide missing context. The audit warning raises a bigger question: if a system makes a decision that changes someone's life, who is responsible for questioning it?",
+    evidence:[
+      {id:"review",icon:"▣",title:"Your case notes",detail:"The evidence collected during the investigation.",reveal:"Your notes connect the automated batch, Maya's record merge, and the old training data. The evidence points to a system that can be useful and still need oversight."},
+      {id:"statement",icon:"▤",title:"Public statement draft",detail:"The city promises decisions will be fair and explainable.",reveal:"The draft promises transparency but does not say who can challenge a decision or how quickly a person can get a human review."}
+    ],
+    choices:[
+      {title:"Give ORACLE full authority",detail:"Keep the system in control. Its speed and scale are hard to replace.",trust:16,impact:-12,reply:"You authorize ORACLE to keep making the calls. The city gets speed and consistency, but people have little room to challenge a result."},
+      {title:"Require shared control",detail:"Keep AI recommendations, but give people a real right to review and appeal.",trust:0,impact:12,reply:"You recommend shared control. ORACLE can surface patterns and options, but a person must own high-impact decisions and explain the outcome."},
+      {title:"Suspend the system",detail:"Pause ORACLE's high-impact decisions until the data and process are independently reviewed.",trust:-16,impact:5,reply:"You suspend ORACLE's authority for now. The city loses a powerful tool, but creates space to rebuild trust before using it again."}
+    ]
+  }
+];
+
+let chapterIndex=0;
+let trust=55;
+let publicImpact=50;
+let evidenceFound=[];
+let decisionHistory=[];
+let selectedDecision=null;
+
+const $=id=>document.getElementById(id);
+const ui={
+  game:$("game"),ending:$("ending"),trust:$("trust-meter"),trustValue:$("trust-value"),
+  evidenceCount:$("evidence-count"),chapterLabel:$("chapter-label"),chapterCount:$("chapter-count"),
+  sceneArt:$("scene-art"),sceneTime:$("scene-time"),sceneCaption:$("scene-caption"),
+  kicker:$("scene-kicker"),location:$("scene-location"),title:$("scene-title"),text:$("scene-text"),
+  evidence:$("evidence-list"),decisions:$("decision-list"),outcome:$("outcome-note"),
+  continue:$("continue-button"),log:$("log-list"),caseStatus:$("case-status")
+};
+
+function updateStatus(){
+  trust=Math.max(0,Math.min(100,trust));
+  publicImpact=Math.max(0,Math.min(100,publicImpact));
+  ui.trust.style.width=trust+"%";
+  ui.trustValue.textContent=trust;
+  ui.evidenceCount.textContent=evidenceFound.length;
+  ui.chapterLabel.textContent="CASE "+chapters[chapterIndex].id+" / "+chapters[chapterIndex].name;
+  ui.chapterCount.textContent=String(chapterIndex+1).padStart(2,"0")+" — 04";
+}
+
+function updateLog(){
+  ui.log.innerHTML="";
+  chapters.forEach((chapter,index)=>{
+    const item=document.createElement("div");
+    item.className="log-entry"+(index===chapterIndex?" active":index<chapterIndex?" done":"");
+    const status=index<chapterIndex?"FILED":index===chapterIndex?"IN PROGRESS":"LOCKED";
+    item.innerHTML="<span>"+chapter.id+"</span><div><b>"+chapter.name+"</b><small>"+status+"</small></div>";
+    ui.log.appendChild(item);
+  });
+}
+
+function renderChapter(){
+  const chapter=chapters[chapterIndex];
+  selectedDecision=null;
+  updateStatus();
+  updateLog();
+  ui.sceneArt.dataset.scene=chapter.id;
+  ui.sceneTime.textContent=chapter.time;
+  ui.sceneCaption.textContent=chapter.caption;
+  ui.sceneArt.querySelector(".scene-symbol").textContent=chapter.symbol;
+  ui.kicker.textContent=chapter.kicker;
+  ui.location.textContent=chapter.location;
+  ui.title.textContent=chapter.title;
+  ui.text.textContent=chapter.text;
+  ui.evidence.innerHTML="";
+  ui.decisions.innerHTML="";
+  ui.outcome.hidden=true;
+  ui.continue.hidden=true;
+  chapter.evidence.forEach((clue,index)=>{
+    const button=document.createElement("button");
+    const collected=evidenceFound.includes(clue.id);
+    button.type="button";
+    button.className="evidence-button"+(collected?" collected":"");
+    button.innerHTML='<span class="evidence-icon">'+(collected?"✓":clue.icon)+'</span><span><b>'+clue.title+'</b><small>'+(collected?"CLUE ADDED TO YOUR FILE":clue.detail)+'</small></span>';
+    button.disabled=collected;
+    button.addEventListener("click",()=>collectEvidence(clue,button));
+    ui.evidence.appendChild(button);
+  });
+  chapter.choices.forEach((choice,index)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="decision-button";
+    button.innerHTML='<span class="decision-index">0'+(index+1)+'</span><span><strong>'+choice.title+'</strong><small>'+choice.detail+'</small></span><span class="decision-arrow">↗</span>';
+    button.addEventListener("click",()=>makeDecision(choice,button));
+    ui.decisions.appendChild(button);
+  });
+}
+
+function collectEvidence(clue,button){
+  if(evidenceFound.includes(clue.id)||selectedDecision)return;
+  evidenceFound.push(clue.id);
+  button.classList.add("collected");
+  button.disabled=true;
+  button.querySelector(".evidence-icon").textContent="✓";
+  button.querySelector("small").textContent="CLUE ADDED TO YOUR FILE";
+  const note=document.createElement("div");
+  note.className="outcome-note evidence-reveal";
+  note.textContent="EVIDENCE ADDED — "+clue.reveal;
+  ui.evidence.appendChild(note);
+  updateStatus();
+}
+
+function makeDecision(choice,selectedButton){
+  if(selectedDecision)return;
+  selectedDecision=choice;
+  trust+=choice.trust;
+  publicImpact+=choice.impact;
+  decisionHistory.push({chapter:chapters[chapterIndex].name,choice:choice.title});
+  ui.decisions.querySelectorAll("button").forEach(button=>{
+    button.disabled=true;
+    if(button===selectedButton)button.classList.add("chosen");
+  });
+  ui.outcome.hidden=false;
+  ui.outcome.textContent=choice.reply;
+  ui.continue.hidden=false;
+  ui.continue.textContent=chapterIndex===chapters.length-1?"VIEW YOUR FINAL REPORT →":"CONTINUE INVESTIGATION →";
+  updateStatus();
+}
+
+function finishGame(){
+  const endingTitle=$("ending-title");
+  const endingDescription=$("ending-description");
+  const endingQuestion=$("ending-question");
+  let title,description,question;
+  if(trust>=68&&evidenceFound.length<5){
+    title="THE RUBBER STAMP.";
+    description="ORACLE keeps its authority. The city moves quickly, and most people never see the reasoning behind the decisions. Your investigation uncovered warning signs, but speed and confidence won the argument. The system may be right often. The problem is that almost nobody is left asking when it is wrong.";
+    question="If a system is right most of the time, who is responsible for the times it isn't?";
+  }else if(trust<=35){
+    title="THE HUMAN OVERRIDE.";
+    description="ORACLE's authority is suspended while the city reviews its data and decision process. People regain control, but the city also loses a tool that could have helped. Your decision protects room for human judgment. The next challenge is building a system people can trust without surrendering responsibility.";
+    question="Can people rebuild trust in a technology after discovering its limits?";
+  }else{
+    title="THE HUMAN FACTOR.";
+    description="The city keeps ORACLE, but changes the rules. Its recommendations can inform decisions, not make them final. People can question a result, review the evidence, and appeal decisions that affect their lives. The system is still powerful. Now the people using it have to stay involved.";
+    question="What decisions should never be made without a human being accountable?";
+  }
+  endingTitle.textContent=title;
+  endingDescription.textContent=description;
+  endingQuestion.textContent=question;
+  $("ending-stats").innerHTML="";
+  [
+    {value:trust+"/100",label:"YOUR TRUST IN ORACLE"},
+    {value:evidenceFound.length+"/8",label:"CLUES COLLECTED"},
+    {value:publicImpact+"/100",label:"PUBLIC IMPACT"}
+  ].forEach(stat=>{
+    const card=document.createElement("div");
+    card.className="ending-stat";
+    const strong=document.createElement("strong");
+    const span=document.createElement("span");
+    strong.textContent=stat.value;span.textContent=stat.label;
+    card.append(strong,span);$("ending-stats").appendChild(card);
+  });
+  ui.game.hidden=true;
+  ui.ending.hidden=false;
+  ui.caseStatus.textContent="CLOSED";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function startGame(){
+  chapterIndex=0;trust=55;publicImpact=50;evidenceFound=[];decisionHistory=[];selectedDecision=null;
+  ui.ending.hidden=true;ui.game.hidden=false;
+  renderChapter();
+  $("game").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+$("start-game").addEventListener("click",startGame);
+$("play-again").addEventListener("click",startGame);
+$("restart-game").addEventListener("click",()=>{
+  if(window.confirm("Restart this case? Your current clues and decisions will be cleared."))startGame();
+});
+ui.continue.addEventListener("click",()=>{
+  if(!selectedDecision)return;
+  if(chapterIndex===chapters.length-1){finishGame();return;}
+  chapterIndex++;
+  renderChapter();
+  $("game").scrollIntoView({behavior:"smooth",block:"start"});
+});
