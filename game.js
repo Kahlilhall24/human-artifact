@@ -132,7 +132,9 @@ function renderChapter(){
     const button=document.createElement("button");
     button.type="button";
     button.className="decision-button";
-    button.innerHTML='<span class="decision-index">0'+(index+1)+'</span><span class="decision-copy"><strong>'+choice.title+'</strong><small>'+choice.detail+'</small></span><span class="decision-arrow">↗</span>';
+    const impactClass=choice.impact>0?"gain":choice.impact<0?"loss":"neutral";
+    const signedImpact=choice.impact>0?"+"+choice.impact:String(choice.impact);
+    button.innerHTML='<span class="decision-index">0'+(index+1)+'</span><span class="decision-copy"><strong>'+choice.title+'</strong><small>'+choice.detail+'</small><span class="decision-preview"><span class="'+impactClass+'">PUBLIC IMPACT '+signedImpact+'</span></span></span><span class="decision-arrow">↗</span>';
     button.addEventListener("click",()=>makeDecision(choice,button));
     ui.decisions.appendChild(button);
   });
