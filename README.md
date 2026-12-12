@@ -2,6 +2,8 @@
 
 A choice-driven interactive story about artificial intelligence, trust, and human judgment.
 
+**Created by Kahlil Hall.**
+
 ## The story
 
 The game takes place in Vadicant City in 2042. The city relies on V.E.R.A., an AI system that helps make decisions about public resources. When V.E.R.A. flags 38 students for possible scholarship fraud, an investigator is asked to review the system's decision before the consequences become permanent.
