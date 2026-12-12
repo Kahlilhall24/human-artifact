@@ -158,6 +158,8 @@ function collectEvidence(clue,button){
 function makeDecision(choice,selectedButton){
   if(selectedDecision)return;
   selectedDecision=choice;
+  const previousTrust=trust;
+  const previousImpact=publicImpact;
   trust+=choice.trust;
   publicImpact+=choice.impact;
   decisionHistory.push({chapter:chapters[chapterIndex].name,choice:choice.title});
@@ -176,8 +178,8 @@ function makeDecision(choice,selectedButton){
   chosen.textContent=choice.title;
   const metrics=document.createElement("div");
   metrics.className="consequence-metrics";
-  const metric=(label,value)=>{const item=document.createElement("div");item.className="consequence-metric "+(value>0?"gain":value<0?"loss":"neutral");const amount=document.createElement("strong");amount.textContent=(value>0?"+":"")+value;const name=document.createElement("span");name.textContent=label;item.append(amount,name);return item;};
-  metrics.append(metric("TRUST IN V.E.R.A.",choice.trust),metric("PUBLIC IMPACT",choice.impact));
+  const metric=(label,before,after,change)=>{const item=document.createElement("div");item.className="consequence-metric "+(change>0?"gain":change<0?"loss":"neutral");const amount=document.createElement("strong");amount.textContent=before+" → "+after;const name=document.createElement("span");name.textContent=label+" ("+(change>0?"+":"")+change+")";item.append(amount,name);return item;};
+  metrics.append(metric("TRUST IN V.E.R.A.",previousTrust,trust,choice.trust),metric("PUBLIC IMPACT",previousImpact,publicImpact,choice.impact));
   const explanation=document.createElement("p");
   explanation.className="consequence-explanation";
   explanation.textContent=choice.reply;
