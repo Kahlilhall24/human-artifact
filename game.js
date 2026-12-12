@@ -71,7 +71,7 @@ let selectedDecision=null;
 const $=id=>document.getElementById(id);
 const ui={
   game:$("game"),ending:$("ending"),trust:$("trust-meter"),trustValue:$("trust-value"),
-  evidenceCount:$("evidence-count"),chapterLabel:$("chapter-label"),chapterCount:$("chapter-count"),
+  evidenceCount:$("evidence-count"),impact:$("impact-meter"),impactValue:$("impact-value"),chapterLabel:$("chapter-label"),chapterCount:$("chapter-count"),
   sceneArt:$("scene-art"),sceneTime:$("scene-time"),sceneCaption:$("scene-caption"),
   kicker:$("scene-kicker"),location:$("scene-location"),title:$("scene-title"),text:$("scene-text"),
   evidence:$("evidence-list"),decisions:$("decision-list"),outcome:$("outcome-note"),
@@ -84,6 +84,8 @@ function updateStatus(){
   ui.trust.style.width=trust+"%";
   ui.trustValue.textContent=trust;
   ui.evidenceCount.textContent=evidenceFound.length;
+  ui.impact.style.width=publicImpact+"%";
+  ui.impactValue.textContent=publicImpact;
   ui.chapterLabel.textContent="CASE "+chapters[chapterIndex].id+" / "+chapters[chapterIndex].name;
   ui.chapterCount.textContent=String(chapterIndex+1).padStart(2,"0")+" — 04";
 }
@@ -130,7 +132,10 @@ function renderChapter(){
     const button=document.createElement("button");
     button.type="button";
     button.className="decision-button";
-    button.innerHTML='<span class="decision-index">0'+(index+1)+'</span><span><strong>'+choice.title+'</strong><small>'+choice.detail+'</small></span><span class="decision-arrow">↗</span>';
+    const trustClass=choice.trust>0?"gain":choice.trust<0?"loss":"neutral";
+    const impactClass=choice.impact>0?"gain":choice.impact<0?"loss":"neutral";
+    const signed=value=>value>0?"+"+value:String(value);
+    button.innerHTML='<span class="decision-index">0'+(index+1)+'</span><span class="decision-copy"><strong>'+choice.title+'</strong><small>'+choice.detail+'</small><span class="decision-preview"><span class="'+trustClass+'">TRUST '+signed(choice.trust)+'</span><span class="'+impactClass+'">PUBLIC IMPACT '+signed(choice.impact)+'</span></span></span><span class="decision-arrow">↗</span>';
     button.addEventListener("click",()=>makeDecision(choice,button));
     ui.decisions.appendChild(button);
   });
@@ -161,7 +166,25 @@ function makeDecision(choice,selectedButton){
     if(button===selectedButton)button.classList.add("chosen");
   });
   ui.outcome.hidden=false;
-  ui.outcome.textContent=choice.reply;
+  ui.outcome.className="outcome-note consequence-panel";
+  ui.outcome.innerHTML="";
+  const heading=document.createElement("div");
+  heading.className="consequence-heading";
+  heading.textContent="DECISION CONSEQUENCES";
+  const chosen=document.createElement("strong");
+  chosen.className="consequence-choice";
+  chosen.textContent=choice.title;
+  const metrics=document.createElement("div");
+  metrics.className="consequence-metrics";
+  const metric=(label,value)=>{const item=document.createElement("div");item.className="consequence-metric "+(value>0?"gain":value<0?"loss":"neutral");const amount=document.createElement("strong");amount.textContent=(value>0?"+":"")+value;const name=document.createElement("span");name.textContent=label;item.append(amount,name);return item;};
+  metrics.append(metric("TRUST IN V.E.R.A.",choice.trust),metric("PUBLIC IMPACT",choice.impact));
+  const explanation=document.createElement("p");
+  explanation.className="consequence-explanation";
+  explanation.textContent=choice.reply;
+  const totals=document.createElement("div");
+  totals.className="consequence-totals";
+  totals.textContent="NEW TOTALS  •  TRUST "+trust+"/100  •  PUBLIC IMPACT "+publicImpact+"/100";
+  ui.outcome.append(heading,chosen,metrics,explanation,totals);
   ui.continue.hidden=false;
   ui.continue.textContent=chapterIndex===chapters.length-1?"VIEW YOUR FINAL REPORT →":"CONTINUE INVESTIGATION →";
   updateStatus();
