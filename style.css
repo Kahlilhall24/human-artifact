@@ -28,3 +28,5 @@
 .recap-row span:first-child{color:#849488;font-family:var(--mono);font-size:.62rem}
 .recap-row strong{text-align:right;font-weight:600;color:#dce5d9}
 @media(max-width:520px){.recap-row{flex-direction:column;gap:3px}.recap-row strong{text-align:left}}
+
+.vera-label small{display:block;margin-top:5px;color:#a6b8a7;font:.48rem var(--mono);letter-spacing:.06em}
