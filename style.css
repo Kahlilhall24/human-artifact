@@ -96,3 +96,5 @@
 .idea-bottom-line{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line);font:.59rem/1.8 var(--mono);letter-spacing:.08em;color:#c4d2c4}
 @media(max-width:800px){.idea-section{padding:65px 7vw}.idea-grid{grid-template-columns:1fr;gap:28px}.idea-pillars{grid-template-columns:1fr}}
 @media(max-width:520px){.idea-section{padding:52px 22px}.idea-pillars article{padding:16px}}
+
+.creator-credit{margin:-2px 0 18px;color:#91a095;font:.62rem var(--mono);letter-spacing:.12em}.creator-credit strong{color:var(--acid);font-weight:500}
