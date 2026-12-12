@@ -61,3 +61,13 @@
 .consequence-metric.gain{border-color:#548866;background:#14271d}
 .consequence-metric.loss{border-color:#9a554c;background:#2b1b19}
 .consequence-metric.neutral{border-color:#66736a;background:#202a24}
+
+/* Past scenes can be reopened from the investigation log */
+.log-entry.reviewable{cursor:pointer;transition:background .18s,border-color .18s}
+.log-entry.reviewable:hover,.log-entry.reviewable:focus-visible{background:#2a3b30;border-left-color:var(--acid);color:var(--acid);outline:none}
+.log-entry.reviewable small{color:var(--acid)}
+.review-note{border:1px solid #718b58;border-left:4px solid var(--acid);background:#202f25;padding:16px 18px}
+.review-note strong{display:block;color:var(--acid);font:.65rem var(--mono);letter-spacing:.12em;margin-bottom:7px}
+.review-note p{font:600 1rem var(--display);margin:0 0 6px;color:#f0f4e9}
+.review-note span{color:#d1ddcf}
+.review-scores{margin:12px 0 0;padding-top:10px;border-top:1px solid #52664f;color:#c8f169;font:.58rem var(--mono);letter-spacing:.06em}
