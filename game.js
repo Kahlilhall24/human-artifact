@@ -189,6 +189,18 @@ function finishGame(){
   endingDescription.textContent=description;
   endingQuestion.textContent=question;
   $("ending-stats").innerHTML="";
+  const recap=$("decision-recap");
+  recap.innerHTML="<h3>YOUR DECISIONS</h3>";
+  decisionHistory.forEach((entry,index)=>{
+    const row=document.createElement("div");
+    row.className="recap-row";
+    const chapter=document.createElement("span");
+    const decision=document.createElement("strong");
+    chapter.textContent=String(index+1).padStart(2,"0")+" / "+entry.chapter;
+    decision.textContent=entry.choice;
+    row.append(chapter,decision);
+    recap.appendChild(row);
+  });
   [
     {value:trust+"/100",label:"YOUR TRUST IN ORACLE"},
     {value:evidenceFound.length+"/8",label:"CLUES COLLECTED"},
