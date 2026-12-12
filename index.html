@@ -1,12 +1,49 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Hello</title>
-  </head>
-  <body>
-    <h1>Hello, world.</h1>
-    <p>This page was made by [Kahlil Hall].</p>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive experience about AI, trust, and human decision-making.">
+  <title>When AI Decides</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#home">WHEN AI DECIDES</a>
+    <nav aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#reflection">Reflection</a></nav>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A human artifact about trust and technology</p>
+        <h1>When does trusting technology become <em>not thinking for ourselves?</em></h1>
+        <p class="hero-intro">AI can make decisions feel easier. But when a tool becomes reliable enough to trust, do we start questioning it less?</p>
+        <a class="button button-light" href="#experience">Explore the experience <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-side" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core-mark">AI<span>?</span></div><p class="orbit-caption">Human judgment<br>still matters.</p></div>
+    </section>
+    <section class="intro section-wrap" id="about">
+      <p class="eyebrow">The question behind the project</p>
+      <h2>Convenience can change the way we think.</h2>
+      <p>Artificial intelligence is becoming part of school, work, healthcare, and everyday life. The more useful it becomes, the easier it may be to accept its answers without checking them. This experience asks you to make a few decisions and notice when you rely on AI.</p>
+    </section>
+    <section class="experience section-wrap" id="experience">
+      <div class="section-heading"><div><p class="eyebrow">Interactive experience</p><h2>Make the call.</h2></div><p class="section-note">There are no perfect answers. Pay attention to why you choose what you choose.</p></div>
+      <div class="progress-area"><div class="progress-copy"><span id="progress-label">Scenario 1 of 5</span><span id="progress-percent">0% complete</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
+      <article class="scenario-card" aria-live="polite">
+        <div class="scenario-top"><span class="scenario-number" id="scenario-number">01</span><span class="scenario-category" id="scenario-category">School</span></div>
+        <h3 id="scenario-title">The assignment</h3><p class="scenario-prompt" id="scenario-prompt">Loading scenario...</p>
+        <div class="choice-list" id="choice-list"></div><p class="choice-feedback" id="choice-feedback" aria-live="polite"></p>
+        <div class="scenario-actions"><button class="button button-dark" id="next-button" type="button" disabled>Next scenario <span aria-hidden="true">→</span></button><button class="text-button" id="restart-button" type="button">Start over</button></div>
+      </article>
+    </section>
+    <section class="reflection section-wrap" id="reflection">
+      <p class="eyebrow">After the experience</p><h2>What did your choices reveal?</h2>
+      <p>When you finish, you'll see a breakdown of your choices and a few questions to think about. The point is not to avoid AI. It is to stay involved in decisions that affect you and other people.</p>
+      <div id="results" class="results-panel" hidden></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>When AI Decides</span><span>A project about technology and human judgment</span></footer>
+  <script src="script.js"></script>
+</body>
 </html>
-When AI Decides
-Human Artifact Loading...
